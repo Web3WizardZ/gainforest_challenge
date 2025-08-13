@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: ecocert-postgres
+    environment:
+      POSTGRES_DB: ecocert_archive
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5434:5432"
+    restart: unless-stopped
+
+  ipfs:
+    image: ipfs/kubo:latest
+    container_name: ecocert-ipfs
+    ports:
+      - "5001:5001"
+      - "8080:8080"
+    restart: unless-stopped
